@@ -1,0 +1,15 @@
+#!/usr/bin env bash
+
+# Fix local
+printf "# These will not be overwritten by skel changes.\n" >> $HOME/.bashrc;
+printf "if [[ -f $HOME/.bash_arco ]]; then\n" >> $HOME/.bashrc;
+printf "\tsource $HOME/.bash_arco;\n" >> $HOME/.bashrc;
+printf "fi;\n\n" >> $HOME/.bashrc;
+
+printf "if [[ -f $HOME/.bash_aliases ]]; then\n" >> $HOME/.bashrc;
+printf "\tsource $HOME/.bash_aliases;\n" >> $HOME/.bashrc;
+printf "fi;\n\n" >> $HOME/.bashrc;
+
+printf "if [[ -f $HOME/.bash_functions  ]]; then\n" >> $HOME/.bashrc;
+printf "\tsource $HOME/.bash_functions ;\n" >> $HOME/.bashrc;
+printf "fi;\n\n" >> $HOME/.bashrc;

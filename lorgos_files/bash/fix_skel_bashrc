@@ -1,0 +1,19 @@
+#!/usr/bin env bash
+
+# Fix skel/.bashrc
+if [[ "$(whoami)" == "root" ]]; then
+    printf "# These will not be overwritten by skel changes.\n" >> /etc/skel/.bashrc;
+    printf "if [[ -f $HOME/.bash_arco ]]; then\n" >> /etc/skel/.bashrc;
+    printf "\tsource $HOME/.bash_arco;\n" >> /etc/skel/.bashrc;
+    printf "fi;\n\n" >> /etc/skel/.bashrc;
+
+    printf "if [[ -f $HOME/.bash_aliases ]]; then\n" >> /etc/skel/.bashrc;
+    printf "\tsource $HOME/.bash_aliases;\n" >> /etc/skel/.bashrc;
+    printf "fi;\n\n" >> /etc/skel/.bashrc;
+
+    printf "if [[ -f $HOME/.bash_functions  ]]; then\n" >> /etc/skel/.bashrc;
+    printf "\tsource $HOME/.bash_functions ;\n" >> /etc/skel/.bashrc;
+    printf "fi;\n\n" >> /etc/skel/.bashrc;
+else
+    printf "Thsi scrupt can only be run with super-user permissions"
+fi;
