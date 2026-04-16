@@ -1,13 +1,15 @@
-# LorgOS ISO 
+# LorgOS ISO
 
 image::lorgos.png[LorgOS Logo]
 
-**LorgOS** is a custom Arch Linux ISO based on learnings from persona study / investigation, ArcoLinux and ongoing efforts within [KIRO](https://github.com/kirodubes) project. Contained within this folder are the configurations for ISO installer. 
+**LorgOS** is a custom Arch Linux ISO based on combined learnings from personal study / investigation, ArcoLinux and ongoing efforts within [KIRO](https://github.com/kirodubes) projects.
+Contained within this folder are the configurations for ISO installer.
 
 ## 🚀 Features
 
 - Fully customizable build process
 - Based on official Arch Linux tools and methodology
-- GUI from https://github.com/calamares/calamares
+- Added ALIS script for installation
+- Added custom archinstall script
 - Modular structure for easy extension
 - Lightweight and minimal by default

@@ -382,11 +382,16 @@ echo
 	#cp -f ../lorgos_files/bash/fix_skel_bashrc $buildFolder/archiso/airootfs/usr/local/bin/fix_skel_bashrc
 	#chmod +x $buildFolder/archiso/airootfs/usr/local/bin/fix_skel_bashrc
 
-    cp -r ../lorgos_files/pacman.conf $buildFolder/archiso/airootfs/etc/pacman.conf
+    #cp -r ../lorgos_files/pacman.conf $buildFolder/archiso/airootfs/etc/pacman.conf
 
 	echo "Updating packages.x86_64"
-	echo "vim" >> $buildFolder/archiso/packages.x86_64
+	printf "\n########\n## LorgOS\n########\nvim" >> $buildFolder/archiso/packages.x86_64
+	printf "\nghostty\nghostty-shell-integration\nghostty-terminfo\n" >> $buildFolder/archiso/packages.x86_64
+	printf "\ngit\n" >> $buildFolder/archiso/packages.x86_64
 
+    # Update pacman.conf
+    sed -i "s|ParallelDownloads =.*|ParallelDownloads = 15|" $buildFolder/archiso/pacman.conf
+    sed -i "s|#Color|Color|" $buildFolder/archiso/pacman.conf
 	printf "\n[lorgos_repo]\nSigLevel = Never\nServer = https://lorgeolas.github.io/\$repo/\$arch\n\n" >> $buildFolder/archiso/pacman.conf
 
 
@@ -432,6 +437,7 @@ echo
 	[ -d $outFolder ] || mkdir $outFolder
 	cd $buildFolder/archiso/
 	sudo mkarchiso -v -w $buildFolder -o $outFolder $buildFolder/archiso/
+	#printf "Not building ISO, allowing debug"
 
 echo
 echo "###################################################################"
